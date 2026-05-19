@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المنتجات | ELECTRO-NET</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+body{
+    font-family:'Cairo',sans-serif;
+}
+</style>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-[#0B192C] text-white px-6 py-4 flex justify-between items-center">
+
+<h1 class="text-2xl font-black">
+ELECTRO<span class="text-blue-400">-NET</span>
+</h1>
+
+<ul class="hidden md:flex gap-8 font-bold">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="products.html" class="text-blue-400">المنتجات</a></li>
+<li><a href="contact.html">اتصل بنا</a></li>
+<li><a href="checkout.html">الدفع</a></li>
+</ul>
+
+</nav>
+
+<!-- CART -->
+<div class="fixed top-24 right-6 bg-white shadow-lg rounded-2xl px-4 py-3 flex items-center gap-3 z-50">
+
+<i class="fa-solid fa-cart-shopping text-blue-500 text-xl"></i>
+<span id="cartCount" class="font-bold text-gray-700">0</span>
+
+<button onclick="toggleCart()" class="text-sm bg-blue-500 text-white px-3 py-1 rounded-lg">
+عرض السلة
+</button>
+
+</div>
+
+<div id="cartBox" class="hidden fixed top-40 right-6 w-80 bg-white shadow-2xl rounded-2xl p-4 z-50">
+
+<h2 class="text-xl font-black mb-3">سلة المشتريات</h2>
+
+<ul id="cartItems" class="space-y-2 text-right text-gray-700"></ul>
+
+<button onclick="clearCart()" class="mt-4 w-full bg-red-500 text-white py-2 rounded-xl">
+تفريغ السلة
+</button>
+
+</div>
+
+<!-- HERO -->
+<section class="bg-[#0B192C] text-white py-20 text-center">
+<h1 class="text-5xl font-black mb-5">منتجاتنا</h1>
+<p class="text-gray-300">أفضل الهواتف والحواسيب والإلكترونيات الحديثة</p>
+</section>
+
+<!-- PRODUCTS -->
+<section class="max-w-7xl mx-auto py-16 px-6">
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<!-- 1 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="تلفزيون.png" class="h-64 w-full object-cover">
+
+<div class="p-6 text-right">
+<h2>تلفزيون ذكي</h2>
+<p class="text-gray-500">شاشة 4K</p>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">499 د.أ</span>
+
+<button onclick="addToCart('تلفزيون ذكي')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="لابتوب ذكي.png">
+
+<div class="p-6 text-right">
+<h2>لابتوب احترافي</h2>
+<p class="text-gray-500">أداء عالي</p>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">1399 د.أ</span>
+
+<button onclick="addToCart('لابتوب احترافي')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="جهاز ايباد.png">
+
+<div class="p-6 text-right">
+<h2>جهاز لوحي</h2>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">699 د.أ</span>
+
+<button onclick="addToCart('جهاز لوحي')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="سماعات.png">
+
+<div class="p-6 text-right">
+<h2>سماعات</h2>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">199 د.أ</span>
+
+<button onclick="addToCart('سماعات')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="هاتف.png">
+
+<div class="p-6 text-right">
+<h2>هاتف ذكي</h2>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">1099 د.أ</span>
+
+<button onclick="addToCart('هاتف ذكي')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="كمبيوتر تفاعلي.png">
+
+<div class="p-6 text-right">
+<h2>كمبيوتر تفاعلي</h2>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">1499 د.أ</span>
+
+<button onclick="addToCart('كمبيوتر تفاعلي')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="طابعة.webp">
+
+<div class="p-6 text-right">
+<h2>طابعة</h2>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">299 د.أ</span>
+
+<button onclick="addToCart('طابعة')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="اجهزة تعليمية.jpg">
+
+<div class="p-6 text-right">
+<h2>أجهزة تعليمية</h2>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">499 د.أ</span>
+
+<button onclick="addToCart('أجهزة تعليمية')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+<img src="ساعه ذكية.jpg">
+
+<div class="p-6 text-right">
+<h2>ساعة ذكية</h2>
+
+<div class="flex justify-between items-center mt-3">
+<span class="text-blue-500 text-xl font-black">249 د.أ</span>
+
+<button onclick="addToCart('ساعة ذكية')"
+class="bg-green-600 text-white px-4 py-2 rounded-xl">
+إضافة للسلة
+</button>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<footer class="bg-[#0B192C] text-white py-8 text-center">
+<p>جميع الحقوق محفوظة © ELECTRO-NET 2026</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+let cart = [];
+
+function addToCart(name){
+    cart.push(name);
+    document.getElementById("cartCount").innerText = cart.length;
+    renderCart();
+}
+
+function renderCart(){
+    let list = document.getElementById("cartItems");
+    list.innerHTML = "";
+
+    cart.forEach(item=>{
+        let li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+}
+
+function toggleCart(){
+    document.getElementById("cartBox").classList.toggle("hidden");
+}
+
+function clearCart(){
+    cart = [];
+    document.getElementById("cartCount").innerText = 0;
+    renderCart();
+}
+</script>
+
+</body>
+</html>
